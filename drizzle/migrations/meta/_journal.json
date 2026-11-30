@@ -57,6 +57,13 @@
       "when": 1796033875378,
       "tag": "0007_equidade_agregacoes_separadas",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796034052388,
+      "tag": "0008_equidade_sql_estatico",
+      "breakpoints": true
     }
   ]
 }
