@@ -12,10 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as TransparenciaRouteImport } from './routes/transparencia'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAvisoRouteImport } from './routes/_authenticated/aviso'
 import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
 import { Route as AuthenticatedMeusDadosRouteImport } from './routes/_authenticated/meus-dados'
+import { Route as AuthenticatedTestesRouteImport } from './routes/_authenticated/testes'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 
 const IndexRoute = IndexRouteImport.update({
@@ -30,6 +32,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransparenciaRoute = TransparenciaRouteImport.update({
+  id: '/transparencia',
+  path: '/transparencia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -52,6 +59,11 @@ const AuthenticatedMeusDadosRoute = AuthenticatedMeusDadosRouteImport.update({
   path: '/meus-dados',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTestesRoute = AuthenticatedTestesRouteImport.update({
+  id: '/testes',
+  path: '/testes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -61,19 +73,23 @@ const ApiChatRoute = ApiChatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/transparencia': typeof TransparenciaRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/aviso': typeof AuthenticatedAvisoRoute
   '/chat': typeof AuthenticatedChatRoute
   '/meus-dados': typeof AuthenticatedMeusDadosRoute
+  '/testes': typeof AuthenticatedTestesRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/transparencia': typeof TransparenciaRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/aviso': typeof AuthenticatedAvisoRoute
   '/chat': typeof AuthenticatedChatRoute
   '/meus-dados': typeof AuthenticatedMeusDadosRoute
+  '/testes': typeof AuthenticatedTestesRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesById {
@@ -81,28 +97,48 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/transparencia': typeof TransparenciaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/aviso': typeof AuthenticatedAvisoRoute
   '/_authenticated/chat': typeof AuthenticatedChatRoute
   '/_authenticated/meus-dados': typeof AuthenticatedMeusDadosRoute
+  '/_authenticated/testes': typeof AuthenticatedTestesRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/auth' | '/admin' | '/aviso' | '/chat' | '/meus-dados' | '/api/chat'
+    | '/'
+    | '/auth'
+    | '/transparencia'
+    | '/admin'
+    | '/aviso'
+    | '/chat'
+    | '/meus-dados'
+    | '/testes'
+    | '/api/chat'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/auth' | '/admin' | '/aviso' | '/chat' | '/meus-dados' | '/api/chat'
+    | '/'
+    | '/auth'
+    | '/transparencia'
+    | '/admin'
+    | '/aviso'
+    | '/chat'
+    | '/meus-dados'
+    | '/testes'
+    | '/api/chat'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/transparencia'
     | '/_authenticated/admin'
     | '/_authenticated/aviso'
     | '/_authenticated/chat'
     | '/_authenticated/meus-dados'
+    | '/_authenticated/testes'
     | '/api/chat'
   fileRoutesById: FileRoutesById
 }
@@ -110,6 +146,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  TransparenciaRoute: typeof TransparenciaRoute
   ApiChatRoute: typeof ApiChatRoute
 }
 
@@ -134,6 +171,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transparencia': {
+      id: '/transparencia'
+      path: '/transparencia'
+      fullPath: '/transparencia'
+      preLoaderRoute: typeof TransparenciaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -164,6 +208,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMeusDadosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/testes': {
+      id: '/_authenticated/testes'
+      path: '/testes'
+      fullPath: '/testes'
+      preLoaderRoute: typeof AuthenticatedTestesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -179,6 +230,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAvisoRoute: typeof AuthenticatedAvisoRoute
   AuthenticatedChatRoute: typeof AuthenticatedChatRoute
   AuthenticatedMeusDadosRoute: typeof AuthenticatedMeusDadosRoute
+  AuthenticatedTestesRoute: typeof AuthenticatedTestesRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -186,6 +238,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAvisoRoute: AuthenticatedAvisoRoute,
   AuthenticatedChatRoute: AuthenticatedChatRoute,
   AuthenticatedMeusDadosRoute: AuthenticatedMeusDadosRoute,
+  AuthenticatedTestesRoute: AuthenticatedTestesRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -195,6 +248,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  TransparenciaRoute: TransparenciaRoute,
   ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport

@@ -13,6 +13,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Entre com seu e-mail para conversar com a Atena." },
       { property: "og:title", content: "Entrar – Atena" },
       { property: "og:description", content: "Acesso de estudantes e equipe à Atena." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,

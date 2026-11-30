@@ -12,4 +12,8 @@
 - [x] Aba Indicadores: números agregados e anônimos com gráficos.
 - [x] Aba Equidade: comparação por curso, turno e modalidade com alerta acima de 10 p.p.
 - [x] Aba Decisões de design com cadastro e 3 exemplos.
-- [ ] Verificar no navegador com um usuário de equipe.
+- [x] Verificar no navegador com um usuário de equipe (verificação do painel concluída anteriormente).
+# Testes e transparência
+- [x] Página Testes exclusiva da equipe, execução real e avaliação dos casos solicitados.
+- [x] Página pública Transparência com limites, responsáveis fictícios e contestação.
+- [x] Verificar permissões, execução e visualização nas duas páginas.

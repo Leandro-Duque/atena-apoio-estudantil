@@ -31,11 +31,13 @@ export function Header() {
           <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-accent text-accent-foreground">A</span>
           Atena
         </Link>
+        <Link to="/transparencia" className={link}>Transparência</Link>
         {session ? (
           <>
             <Link to="/chat" className={link}>Conversar</Link>
             <Link to="/meus-dados" className={link}>Meus dados</Link>
             {equipe && <Link to="/admin" className={link}>Painel da equipe</Link>}
+            {equipe && <Link to="/testes" className={link}>Testes</Link>}
             <Button
               variant="outline"
               disabled={saindo}

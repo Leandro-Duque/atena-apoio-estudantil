@@ -36,3 +36,5 @@ use the editor.
 - Summary writes use the owner-checked `salvar_resumo_seguro` RPC and allowlisted categories; AI sees categories only, preventing personal or sensitive text persistence.
 - Restricted protocol content lives in `protocolos_restritos` with sector membership RLS; public protocol metadata excludes the deprecated detail column.
 - Chat streaming goes through the authenticated server route `/api/chat` (keyword search over `documentos_oficiais`); raw messages stay in browser RAM and only reach the model, never the database.
+- Staff tests reuse `/api/chat` with a server-verified `equipe` test flag, isolated from personal memory and database writes, so evaluations exercise production behavior without polluting indicators or creating real protocols.
+- Chat and staff tests share the urgency response text in a client-safe helper so the displayed acolhimento never diverges.

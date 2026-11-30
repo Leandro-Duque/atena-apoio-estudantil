@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { criarMemoriaCurta } from "@/lib/memoria-curta";
 import { abrirProtocolo, encerrarConversa, registrarFeedback } from "@/lib/memoria.functions";
 import { detectarUrgencia, sugereAtendimento, type NivelUrgencia } from "@/lib/chat-regras";
+import { mensagemAcolhimento } from "@/lib/acolhimento";
 
 export const Route = createFileRoute("/_authenticated/chat")({
   beforeLoad: async ({ context }) => {
@@ -105,9 +106,7 @@ function Chat() {
       if (res.headers.get("content-type")?.includes("application/json") || urgLocal !== "nenhum") {
         const j = (await res.json().catch(() => ({}))) as { urgencia?: NivelUrgencia };
         const nivel = j.urgencia ?? urgLocal;
-        const acolhe = nivel === "iminente"
-          ? "Sinto muito que você esteja passando por isso. Sua vida importa. Se você corre risco agora, ligue imediatamente para os números abaixo. Você não precisa enfrentar isso sozinho(a)."
-          : "Obrigada por me contar. Sinto muito que esteja sendo tão difícil. Vamos pausar as dúvidas acadêmicas por um momento. Posso pedir que a equipe de acolhimento entre em contato com você com prioridade, se você concordar.";
+        const acolhe = mensagemAcolhimento(nivel);
         memoria.current.adicionar({ papel: "assistant", conteudo: acolhe });
         setItens((l) => [...l, { id: idA, papel: "assistant", conteudo: acolhe, urgencia: nivel, pronto: true }]);
         if (nivel === "sofrimento") setPedido({ tipo: "urgencia", texto: "Pedir contato prioritário da equipe de acolhimento?" });

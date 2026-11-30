@@ -8,6 +8,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "A Atena orienta estudantes sobre calendário, trancamento, aproveitamento, auxílios e bolsas, e encaminha para atendimento humano." },
       { property: "og:title", content: "Atena – Assistente de permanência estudantil" },
       { property: "og:description", content: "Orientação e encaminhamento para estudantes da Universidade Exemplo." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Index,

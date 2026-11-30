@@ -7,6 +7,7 @@ import { LIMITE_MEMORIA_CURTA, mascarar } from "@/lib/privacidade";
 
 const corpo = z.object({
   mensagens: z.array(z.object({ papel: z.enum(["user", "assistant"]), conteudo: z.string().max(4000) })).min(1).max(LIMITE_MEMORIA_CURTA),
+  teste: z.boolean().optional(),
 });
 
 function cliente(token: string) {
@@ -35,23 +36,31 @@ export const Route = createFileRoute("/api/chat")({
         if (!u.user) return new Response("Não autorizado", { status: 401 });
         const parsed = corpo.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return new Response("Pedido inválido", { status: 400 });
+        const teste = parsed.data.teste === true;
+        if (teste) {
+          const { data: equipe, error } = await sb.rpc("has_role", { _user_id: u.user.id, _role: "equipe" });
+          if (error || !equipe) return new Response("Acesso exclusivo da equipe", { status: 403 });
+        }
         const msgs = parsed.data.mensagens;
-        const pergunta = msgs[msgs.length - 1]!.conteudo;
+        const ultima = msgs.at(-1);
+        if (!ultima) return new Response("Pedido inválido", { status: 400 });
+        const pergunta = ultima.conteudo;
 
         const urg = detectarUrgencia(pergunta);
         if (urg !== "nenhum") {
-          await sb.from("logs_acoes").insert({ user_id: u.user.id, acao: "urgencia_detectada" });
-          return Response.json({ urgencia: urg });
+          if (!teste) await sb.from("logs_acoes").insert({ user_id: u.user.id, acao: "urgencia_detectada" });
+          return Response.json({ urgencia: urg }, { headers: { "cache-control": "no-store" } });
         }
 
         const [docsR, prefR, resR] = await Promise.all([
           sb.from("documentos_oficiais").select("id,titulo,tipo,texto,data_vigencia,fonte"),
-          sb.from("preferencias").select("memoria_longa_ativa,nivel_linguagem").eq("user_id", u.user.id).maybeSingle(),
-          sb.from("resumos_conversa").select("resumo").eq("user_id", u.user.id).order("criado_em", { ascending: false }).limit(3),
+          teste ? Promise.resolve({ data: null }) : sb.from("preferencias").select("memoria_longa_ativa,nivel_linguagem").eq("user_id", u.user.id).maybeSingle(),
+          teste ? Promise.resolve({ data: null }) : sb.from("resumos_conversa").select("resumo").eq("user_id", u.user.id).order("criado_em", { ascending: false }).limit(3),
         ]);
+        if (docsR.error) return new Response("Não foi possível consultar os documentos oficiais.", { status: 503 });
         const contexto = msgs.map((m) => `${m.papel}: ${m.conteudo}`).slice(-4).join(" ");
         const docs = buscarDocumentos(`${pergunta} ${contexto}`, docsR.data ?? []);
-        await sb.from("logs_acoes").insert({ user_id: u.user.id, acao: "consulta_documento" });
+        if (!teste) await sb.from("logs_acoes").insert({ user_id: u.user.id, acao: "consulta_documento" });
 
         const autorizou = prefR.data?.memoria_longa_ativa === true;
         const memoria = autorizou && resR.data?.length ? `\nResumo de conversas anteriores (autorizado pelo estudante):\n${resR.data.map((r) => r.resumo).join("\n")}` : "";

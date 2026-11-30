@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated/meus-dados")({
       { name: "description", content: "Veja seus resumos, controle a memória da Atena, baixe ou exclua seus dados." },
       { property: "og:title", content: "Meus dados e privacidade – Atena" },
       { property: "og:description", content: "Controle dos seus dados na Atena." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: MeusDados,

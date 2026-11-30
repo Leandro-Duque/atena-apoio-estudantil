@@ -15,6 +15,8 @@ export const Route = createFileRoute("/_authenticated/aviso")({
       { name: "description", content: "Saiba como a Atena trata seus dados antes de conversar." },
       { property: "og:title", content: "Aviso de privacidade – Atena" },
       { property: "og:description", content: "Privacidade em linguagem simples." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Aviso,
