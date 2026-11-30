@@ -25,7 +25,7 @@ export function Decisoes() {
     <div className="space-y-6">
       <form className="grid gap-3 rounded-xl border-2 bg-card p-4" onSubmit={async (e) => {
         e.preventDefault();
-        if (!f.decisao.trim() || !f.responsavel.trim()) return toast.error("Preencha a decisão e o responsável.");
+        if (!f.decisao.trim() || !f.responsavel.trim()) { toast.error("Preencha a decisão e o responsável."); return; }
         const { data: u } = await supabase.auth.getUser();
         const { error } = await supabase.from("decisoes_design").insert({ ...f, criado_por: u.user?.id ?? null });
         if (error) { toast.error("Não foi possível salvar."); return; }
