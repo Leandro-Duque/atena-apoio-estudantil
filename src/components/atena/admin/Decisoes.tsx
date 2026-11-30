@@ -28,7 +28,7 @@ export function Decisoes() {
         if (!f.decisao.trim() || !f.responsavel.trim()) return toast.error("Preencha a decisão e o responsável.");
         const { data: u } = await supabase.auth.getUser();
         const { error } = await supabase.from("decisoes_design").insert({ ...f, criado_por: u.user?.id ?? null });
-        if (error) return toast.error("Não foi possível salvar.");
+        if (error) { toast.error("Não foi possível salvar."); return; }
         toast.success("Decisão registrada."); setF(vazio); qc.invalidateQueries({ queryKey: ["decisoes"] });
       }}>
         <h3 className="text-xl font-bold">Nova decisão</h3>
