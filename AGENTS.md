@@ -38,3 +38,4 @@ use the editor.
 - Chat streaming goes through the authenticated server route `/api/chat` (keyword search over `documentos_oficiais`); raw messages stay in browser RAM and only reach the model, never the database.
 - Staff tests reuse `/api/chat` with a server-verified `equipe` test flag, isolated from personal memory and database writes, so evaluations exercise production behavior without polluting indicators or creating real protocols.
 - Chat and staff tests share the urgency response text in a client-safe helper so the displayed acolhimento never diverges.
+- Permission management uses staff-verified static database RPCs with transactional updates and self-demotion protection; direct role/sector writes stay blocked to prevent privilege escalation.

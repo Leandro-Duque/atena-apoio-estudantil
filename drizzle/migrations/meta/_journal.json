@@ -64,6 +64,13 @@
       "when": 1796034052388,
       "tag": "0008_equidade_sql_estatico",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796147897977,
+      "tag": "0009_gestao_permissoes_equipe",
+      "breakpoints": true
     }
   ]
 }

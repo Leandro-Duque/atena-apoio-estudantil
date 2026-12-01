@@ -17,3 +17,7 @@
 - [x] Página Testes exclusiva da equipe, execução real e avaliação dos casos solicitados.
 - [x] Página pública Transparência com limites, responsáveis fictícios e contestação.
 - [x] Verificar permissões, execução e visualização nas duas páginas.
+# Gerenciamento de permissões
+- [x] Criar consulta e atualização protegidas de papéis e setores.
+- [x] Adicionar aba Permissões com busca, edição e confirmação.
+- [x] Verificar alteração, bloqueios de acesso e visualização no navegador.

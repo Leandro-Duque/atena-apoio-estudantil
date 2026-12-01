@@ -21,6 +21,7 @@ export type Database = {
           titulo: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           id?: string
@@ -46,6 +47,7 @@ export type Database = {
           responsavel: string
           riscos: string
         }
+        ComputedFields: never
         Insert: {
           alternativas_descartadas?: string
           criado_em?: string
@@ -78,6 +80,7 @@ export type Database = {
           tipo: string
           titulo: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           data_vigencia?: string | null
@@ -103,6 +106,7 @@ export type Database = {
           setor: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           setor: string
           user_id: string
@@ -122,6 +126,7 @@ export type Database = {
           nota: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           comentario?: string | null
           criado_em?: string
@@ -156,6 +161,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           acao: string
           criado_em?: string
@@ -181,6 +187,7 @@ export type Database = {
           papel: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conteudo: string
           conversa_id: string
@@ -220,6 +227,7 @@ export type Database = {
           semestre: string | null
           turno: string | null
         }
+        ComputedFields: never
         Insert: {
           aceite_privacidade_em?: string | null
           criado_em?: string
@@ -255,6 +263,7 @@ export type Database = {
           nivel_linguagem: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           atualizado_em?: string
           canal_preferido?: string | null
@@ -289,6 +298,7 @@ export type Database = {
           tipo: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           detalhes_restritos?: string | null
@@ -327,6 +337,7 @@ export type Database = {
           protocolo_id: string
           setor: string
         }
+        ComputedFields: never
         Insert: {
           conteudo: string
           protocolo_id: string
@@ -356,6 +367,7 @@ export type Database = {
           resumo: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversa_id?: string | null
           criado_em?: string
@@ -388,6 +400,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -405,6 +418,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      atualizar_permissoes: {
+        Args: { _papel: string; _setores: string[]; _user_id: string }
+        Returns: undefined
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -412,9 +429,21 @@ export type Database = {
         }
         Returns: boolean
       }
+      listar_permissoes: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          curso: string
+          email: string
+          matricula: string
+          nome: string
+          papel: string
+          setores: string[]
+          user_id: string
+        }[]
+      }
       mascarar_texto: { Args: { t: string }; Returns: string }
-      painel_equidade: { Args: never; Returns: Json }
-      painel_indicadores: { Args: never; Returns: Json }
+      painel_equidade: { Args: Record<PropertyKey, never>; Returns: Json }
+      painel_indicadores: { Args: Record<PropertyKey, never>; Returns: Json }
       pertence_setor: {
         Args: { _setor: string; _user_id: string }
         Returns: boolean

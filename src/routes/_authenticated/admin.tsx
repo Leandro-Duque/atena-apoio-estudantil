@@ -5,6 +5,7 @@ import { Protocolos } from "@/components/atena/admin/Protocolos";
 import { Indicadores } from "@/components/atena/admin/Indicadores";
 import { Equidade } from "@/components/atena/admin/Equidade";
 import { Decisoes } from "@/components/atena/admin/Decisoes";
+import { Permissoes } from "@/components/atena/admin/Permissoes";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   beforeLoad: async ({ context }) => {
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 });
 
 function Admin() {
+  const { userId } = Route.useRouteContext();
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-10">
       <h1 className="text-3xl font-bold text-primary">Painel da equipe</h1>
@@ -33,11 +35,13 @@ function Admin() {
           <TabsTrigger value="indicadores" className="text-base">Indicadores</TabsTrigger>
           <TabsTrigger value="equidade" className="text-base">Equidade</TabsTrigger>
           <TabsTrigger value="decisoes" className="text-base">Decisões de design</TabsTrigger>
+          <TabsTrigger value="permissoes" className="text-base">Permissões</TabsTrigger>
         </TabsList>
         <TabsContent value="protocolos" className="mt-6"><Protocolos /></TabsContent>
         <TabsContent value="indicadores" className="mt-6"><Indicadores /></TabsContent>
         <TabsContent value="equidade" className="mt-6"><Equidade /></TabsContent>
         <TabsContent value="decisoes" className="mt-6"><Decisoes /></TabsContent>
+        <TabsContent value="permissoes" className="mt-6"><Permissoes userId={userId} /></TabsContent>
       </Tabs>
     </div>
   );
